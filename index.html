@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>La Casa Grande Santa Marta</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.container {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* TÍTULO ELEGANTE */
+.titulo {
+    text-align: center;
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 26px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+label {
+    margin-top: 12px;
+    font-weight: bold;
+    display: block;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    margin-top: 18px;
+    background: #2c7be5;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.resultado {
+    margin-top: 18px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.detalles {
+    margin-top: 6px;
+    font-size: 13px;
+    text-align: center;
+    color: #555;
+}
+
+.creditos {
+    margin-top: 22px;
+    font-size: 12px;
+    text-align: center;
+    color: #555;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="titulo">La Casa Grande Santa Marta</div>
+
+    <label>¿Cuántas personas?</label>
+    <input type="number" id="personas" min="1">
+
+    <label>¿Cuántos días?</label>
+    <input type="number" id="dias" min="1">
+
+    <label>Descuento</label>
+    <select id="descuento">
+        <option value="0">Sin descuento</option>
+        <option value="5">5%</option>
+        <option value="10">10%</option>
+        <option value="15">15%</option>
+        <option value="20">20%</option>
+    </select>
+
+    <button onclick="calcular()">Calcular precio</button>
+
+    <div class="resultado" id="resultado"></div>
+    <div class="detalles" id="detalles"></div>
+
+    <div class="creditos">
+        Made by Camilo Triana
+    </div>
+</div>
+
+<script>
+// Formato limpio: SOLO pesos con comas
+function formatoCOP(valor) {
+    return new Intl.NumberFormat("es-CO", {
+        style: "currency",
+        currency: "COP",
+        maximumFractionDigits: 0
+    }).format(valor);
+}
+
+function calcular() {
+    const precioPersona = 80000;
+    const aseo = 200000;
+    const comision = 50000;
+
+    const personas = Number(document.getElementById("personas").value);
+    const dias = Number(document.getElementById("dias").value);
+    const descuento = Number(document.getElementById("descuento").value);
+
+    if (personas < 1 || dias < 1) {
+        document.getElementById("resultado").innerText = "Ingresa valores válidos";
+        document.getElementById("detalles").innerText = "";
+        return;
+    }
+
+    let subtotal = precioPersona * personas * dias;
+    let descuentoValor = subtotal * descuento / 100;
+    let total = subtotal - descuentoValor + aseo + comision;
+
+    document.getElementById("resultado").innerText =
+        `Total a pagar: ${formatoCOP(total)}`;
+
+    document.getElementById("detalles").innerText =
+        `Incluye: ${formatoCOP(aseo)} aseo · ${formatoCOP(comision)} comisión Camilo`;
+}
+</script>
+
+</body>
+</html>
